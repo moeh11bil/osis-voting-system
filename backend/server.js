@@ -4,13 +4,28 @@ const bodyParser = require('body-parser');
 const path = require('path');
 require('dotenv').config();
 
-const db = require('./config/database');
+const { sequelize, Admin } = require('./models');
+const bcrypt = require('bcryptjs');
+
 const adminRoutes = require('./routes/admin');
 const votingRoutes = require('./routes/voting');
 const resultsRoutes = require('./routes/results');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Sync database and seed default admin
+sequelize.sync().then(async () => {
+    console.log('Database synced.');
+    const adminExists = await Admin.findOne({ where: { username: 'admin' } });
+    if (!adminExists) {
+        await Admin.create({
+            username: 'admin',
+            password: await bcrypt.hash('admin123', 10)
+        });
+        console.log('Default admin created.');
+    }
+});
 
 // Middleware
 app.use(cors());
