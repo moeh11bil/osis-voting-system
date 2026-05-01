@@ -1,6 +1,6 @@
 # OSIS Voting System
 
-A digital voting application for OSIS (Student Council) elections built with Vue.js 3, Express.js, and SQLite3.
+A digital voting application for OSIS (Student Council) elections built with Vue.js 3, Express.js, and MySQL.
 
 ## Features
 
@@ -28,7 +28,7 @@ A digital voting application for OSIS (Student Council) elections built with Vue
 
 - **Frontend**: Vue.js 3, Vue Router, Tailwind CSS
 - **Backend**: Node.js, Express.js
-- **Database**: SQLite3
+- **Database**: MySQL
 - **Authentication**: JWT
 - **Charts**: Chart.js
 
@@ -100,7 +100,7 @@ The frontend will be available at `http://localhost:3000`.
 
 ## Database Schema
 
-The application uses SQLite3 with the following tables:
+The application uses MySQL with the following tables:
 
 - `admins` - Stores admin credentials
 - `candidates` - Stores candidate information

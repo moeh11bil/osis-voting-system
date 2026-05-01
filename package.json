@@ -1,7 +1,7 @@
 {
   "name": "osis-voting-system",
   "version": "1.0.0",
-  "description": "Digital OSIS voting application with Vue.js 3, Express.js, and SQLite3",
+  "description": "Digital OSIS voting application with Vue.js 3, Express.js, and MySQL",
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && npm run dev",
@@ -15,7 +15,7 @@
     "student-election",
     "vuejs",
     "express",
-    "sqlite"
+    "mysql"
   ],
   "author": "Voting System Developer",
   "license": "MIT",

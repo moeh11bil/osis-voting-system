@@ -7,13 +7,13 @@ const sequelize = new Sequelize(
     process.env.DB_PASS,
     {
         host: process.env.DB_HOST,
-        dialect: 'mysql',
+        dialect: process.env.DB_DIALECT || 'mysql',
     }
 );
 
 // Test connection
 sequelize.authenticate()
-    .then(() => console.log('Database connected to MySQL.'))
+    .then(() => console.log(`Database connected to ${process.env.DB_DIALECT || 'mysql'}.`))
     .catch(err => console.error('Unable to connect to database:', err));
 
 module.exports = sequelize;
